@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mortgage Showdown — Team Barba vs Team Zoran</title>
+<meta name="description" content="Live command-center matchup: Team Barba vs Team Zoran, plus all directors head-to-head." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ===================================================================
+   Mortgage Showdown — styles.css
+   Executive command-center rebuild. Full-bleed split-screen arena
+   hero, numbered chapter dividers, glass masthead, layered graphite
+   panels. Deep charcoal ground, crimson vs. steel rivalry, muted gold
+   for rank/achievement. Categorical/status hex values are the
+   validated dataviz reference palette — only role/prominence shifted.
+=================================================================== */
+
+:root {
+  --page-plane: #08080a;
+  --surface-0: #0e0f12;
+  --surface-1: #17181c;
+  --surface-2: #1e2025;
+  --surface-3: #262930;
+  --text-primary: #f3f0ea;
+  --text-secondary: #a2a3a9;
+  --text-muted: #6a6c73;
+  --gridline: #292b31;
+  --baseline: #3b3d45;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --glow-strength: 1;
+
+  /* ---- categorical ramp (fixed order, validated — do not edit hex) ---- */
+  --series-1: #3987e5;
+  --series-2: #199e70;
+  --series-3: #c98500;
+  --series-4: #37a038;
+  --series-5: #9085e9;
+  --series-6: #e66767;
+  --series-7: #d55181;
+  --series-8: #d95926;
+
+  /* ---- status (fixed, never themed) ---- */
+  --good: #4caf6e;
+  --warning: #d9a441;
+  --serious: #d97b5a;
+  --critical: #cf5555;
+
+  /* ---- premium chrome accents (decorative, not data-encoding) ---- */
+  --steel: #4d6c93;
+  --steel-bright: #6f93c2;
+  --crimson: #9c2a3a;
+  --crimson-bright: #c33a4d;
+  --crimson-deep: #4a141d;
+  --gold: #c9a04e;
+  --gold-bright: #e0ba6b;
+  --silver: #9aa2ac;
+  --bronze: #a86a2d;
+  --zebra: rgba(255, 255, 255, 0.022);
+
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-card: 0 1px 1px rgba(0,0,0,0.5), 0 16px 38px -18px rgba(0,0,0,0.88);
+  --shadow-lift: 0 6px 14px rgba(0,0,0,0.55), 0 30px 60px -20px rgba(0,0,0,0.92);
+  --font-display: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Roboto Mono", "Consolas", "Menlo", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+body { position: relative; overflow-x: hidden; }
+.tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 100px; position: relative; z-index: 1; }
+
+/* ---------------- Ambient scene texture ---------------- */
+.scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--page-plane); }
+.scene-glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+.scene-glow.g1 { width: 780px; height: 780px; top: -320px; left: -220px; background: radial-gradient(circle, var(--crimson), transparent 70%); opacity: 0.12; }
+.scene-glow.g2 { width: 680px; height: 680px; top: -260px; right: -260px; background: radial-gradient(circle, var(--steel), transparent 70%); opacity: 0.10; }
+.scene-grain {
+  position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------- Masthead ---------------- */
+.masthead { position: relative; z-index: 2; border-bottom: 1px solid var(--border); background: rgba(14,15,18,0.72); backdrop-filter: blur(14px); }
+.masthead-inner { max-width: 1180px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand .mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(145deg, var(--surface-2), var(--surface-3));
+  border: 1px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-bright); font-size: 17px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 4px 16px -4px rgba(201,160,78,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: markGlow 4.5s ease-in-out infinite;
+}
+@keyframes markGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 4px 16px -4px rgba(201,160,78,0.35), inset 0 1px 0 rgba(255,255,255,0.06); }
+  50% { box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 4px 22px -2px rgba(201,160,78,0.55), inset 0 1px 0 rgba(255,255,255,0.08); }
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-title { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-primary); font-size: 16px; }
+.brand-sub { font-weight: 500; color: var(--text-muted); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.03em; text-transform: uppercase; }
+.masthead-right { display: flex; align-items: center; gap: 10px; }
+.sync-pill {
+  display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; color: var(--text-secondary);
+  padding: 7px 12px; border-radius: 999px; font-family: var(--font-mono);
+  background: var(--surface-1); border: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(76,175,110,0.5); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(76,175,110,0.45); } 70% { box-shadow: 0 0 0 6px rgba(76,175,110,0); } 100% { box-shadow: 0 0 0 0 rgba(76,175,110,0); } }
+
+.btn {
+  font: inherit; font-size: 12px; font-weight: 700; padding: 9px 16px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary);
+  cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-family: var(--font-mono); letter-spacing: 0.02em;
+}
+.btn:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(0,0,0,0.6); }
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-bright)); border-color: transparent; color: #fbeeef;
+  box-shadow: 0 4px 18px -4px rgba(156,42,58,0.55);
+}
+.btn.primary:hover { box-shadow: 0 8px 24px -6px rgba(195,58,77,0.65); filter: brightness(1.08); }
+.btn.icon { padding: 9px 11px; font-size: 15px; }
+
+/* ---------------- Ticker tape ---------------- */
+.tape { background: #000; border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; position: relative; height: 32px; z-index: 2; }
+.tape-track { display: inline-flex; align-items: center; height: 32px; animation: tapeScroll 42s linear infinite; will-change: transform; }
+.tape:hover .tape-track { animation-play-state: paused; }
+@keyframes tapeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tape-item { display: inline-flex; align-items: center; gap: 7px; padding: 0 18px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: #d0d0d3; border-right: 1px solid rgba(255,255,255,0.08); }
+.tape-item .sym { font-weight: 800; letter-spacing: 0.03em; color: #fff; }
+.tape-item .chg.up { color: var(--good); }
+.tape-item .chg.down { color: var(--critical); }
+.tape-item .arrow { font-size: 10px; }
+
+/* ============================================================
+   ARENA — full-bleed split-screen hero
+============================================================ */
+.arena {
+  position: relative; z-index: 1; overflow: hidden;
+  padding: 56px 28px 64px;
+  background: radial-gradient(ellipse 60% 70% at 22% 20%, rgba(77,108,147,0.14), transparent 60%),
+              radial-gradient(ellipse 60% 70% at 78% 20%, rgba(156,42,58,0.16), transparent 60%),
+              var(--surface-0);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  animation: heroIn 0.7s cubic-bezier(.2,.9,.2,1);
+}
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.arena-kicker { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-muted); }
+.arena-title {
+  font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.005em;
+  font-size: clamp(28px, 4.4vw, 54px); line-height: 1.08; margin: 16px auto 12px; max-width: 920px;
+}
+.arena-title .lead-us { color: var(--steel-bright); }
+.arena-title .lead-them { color: var(--crimson-bright); text-shadow: 0 0 30px rgba(195,58,77,0.5); }
+.arena-sub { color: var(--text-secondary); font-size: 14px; font-family: var(--font-mono); margin: 0 auto 48px; max-width: 640px; }
+
+.arena-scoreboard {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 0;
+  max-width: 1040px; margin: 0 auto; border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid var(--border-strong); box-shadow: var(--shadow-lift);
+}
+.arena-side {
+  position: relative; padding: 40px 28px; overflow: hidden;
+  transition: transform 0.25s ease;
+}
+.arena-side.barba { background: linear-gradient(135deg, #141821, #0e1015); text-align: right; }
+.arena-side.zoran { background: linear-gradient(225deg, #1c1215, #100c0d); text-align: left; }
+.arena-side:hover { transform: scale(1.015); }
+.arena-watermark {
+  position: absolute; top: 50%; font-family: var(--font-display); font-weight: 700; font-size: 108px;
+  letter-spacing: 0.02em; transform: translateY(-50%); opacity: 0.05; white-space: nowrap; pointer-events: none;
+  color: var(--text-primary);
+}
+.arena-side.barba .arena-watermark { right: -10px; }
+.arena-side.zoran .arena-watermark { left: -10px; }
+.arena-side-inner { position: relative; z-index: 1; }
+.arena-tag { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.arena-side.barba .arena-tag { color: var(--steel-bright); }
+.arena-side.zoran .arena-tag { color: var(--crimson-bright); }
+.arena-price { font-family: var(--font-mono); font-weight: 800; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.01em; margin-top: 6px; color: var(--text-primary); }
+.quote-chg { font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-top: 8px; }
+.quote-chg.up { color: var(--good); }
+.quote-chg.down { color: var(--critical); }
+.arena-vs {
+  display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;
+  background: linear-gradient(180deg, var(--surface-3), var(--surface-1)); width: 92px;
+  border-left: 1px solid var(--border-strong); border-right: 1px solid var(--border-strong);
+}
+.arena-vs span {
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; color: var(--text-primary);
+  width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, var(--surface-3), var(--surface-1)); border: 1px solid var(--border-strong);
+  box-shadow: 0 0 0 6px rgba(201,160,78,0.06), 0 8px 22px -8px rgba(0,0,0,0.7);
+  animation: vsPulse 3s ease-in-out infinite;
+}
+@keyframes vsPulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(201,160,78,0.06), 0 8px 22px -8px rgba(0,0,0,0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(201,160,78,0.1), 0 8px 26px -6px rgba(0,0,0,0.8); }
+}
+@media (max-width: 760px) {
+  .arena-scoreboard { grid-template-columns: 1fr; }
+  .arena-vs { width: 100%; padding: 14px 0; }
+  .arena-side.barba, .arena-side.zoran { text-align: center; }
+  .arena-side.barba .arena-watermark, .arena-side.zoran .arena-watermark { display: none; }
+}
+
+/* ---------------- Chapter dividers ---------------- */
+.chapter { display: flex; align-items: flex-end; gap: 20px; margin: 84px 0 22px; flex-wrap: wrap; }
+.chapter-index {
+  font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: -0.01em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--border-strong); flex: none;
+}
+.chapter-copy { flex: 1 1 auto; min-width: 200px; }
+.chapter-title { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-size: 26px; color: var(--text-primary); }
+.chapter-sub { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); margin-top: 4px; }
+.chapter-tools { margin-left: auto; }
+
+/* ---------------- Chart tabs / segmented controls ---------------- */
+.range-tabs { display: inline-flex; gap: 2px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 9px; padding: 3px; }
+.range-tab {
+  font: inherit; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 7px 14px; border-radius: 7px; border: none;
+  background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;
+}
+.range-tab:hover { color: var(--text-secondary); }
+.range-tab.active { background: linear-gradient(135deg, var(--surface-3), var(--surface-2)); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-strong), 0 0 14px -4px rgba(201,160,78,0.3); }
+
+/* ---------------- Transmission / activity log ---------------- */
+.transmission { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 4px 0; box-shadow: var(--shadow-card); overflow: hidden; margin-top: 36px; transition: box-shadow 0.2s ease; }
+.transmission:hover { box-shadow: var(--shadow-lift); }
+.ticker-row { display: flex; align-items: center; gap: 11px; padding: 11px 22px; font-size: 12.5px; color: var(--text-secondary); border-bottom: 1px dashed var(--border); animation: slideIn 0.4s ease; font-family: var(--font-mono); }
+.ticker-row:last-child { border-bottom: none; }
+.ticker-row .t-time { margin-left: auto; font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono); white-space: nowrap; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------------- Trend chart ---------------- */
+.chart-card { background: linear-gradient(170deg, var(--surface-1), #101114); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 28px 12px; box-shadow: var(--shadow-card); transition: box-shadow 0.25s ease; }
+.chart-card:hover { box-shadow: var(--shadow-lift); }
+.legend { display: flex; gap: 20px; margin-bottom: 10px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--text-secondary); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+.chart-svg-wrap { position: relative; }
+.chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line.us { stroke: var(--steel-bright); filter: drop-shadow(0 0 5px rgba(111,147,194,0.5)); }
+.chart-line.them { stroke: var(--crimson-bright); filter: drop-shadow(0 0 6px rgba(195,58,77,0.5)); }
+.chart-area.us { fill: url(#areaUs); }
+.chart-area.them { fill: url(#areaThem); }
+.chart-dot { r: 3.6; }
+.chart-gridline { stroke: var(--gridline); stroke-width: 1; }
+.chart-axis-label { fill: var(--text-muted); font-size: 10px; font-family: var(--font-mono); }
+.crosshair-line { stroke: var(--baseline); stroke-width: 1; stroke-dasharray: 3 3; }
+.tooltip {
+  position: absolute; pointer-events: none; background: linear-gradient(160deg, var(--surface-3), var(--surface-2));
+  border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; font-size: 12px; font-family: var(--font-mono);
+  box-shadow: var(--shadow-lift); transform: translate(-50%, -112%); white-space: nowrap; opacity: 0; transition: opacity 0.15s ease; z-index: 5;
+}
+.tooltip.visible { opacity: 1; }
+.tooltip-date { color: var(--text-muted); margin-bottom: 5px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.tooltip-row { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.tooltip-row + .tooltip-row { margin-top: 3px; }
+.tooltip-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ---------------- Command search bar ---------------- */
+.command-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 84px 0 0; }
+.command-input {
+  display: flex; align-items: center; gap: 10px; flex: 1 1 340px; max-width: 480px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 16px; box-shadow: var(--shadow-card); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.command-input:focus-within { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); box-shadow: var(--shadow-card), 0 0 0 3px rgba(201,160,78,0.14); }
+.search-icon { font-size: 13px; opacity: 0.6; }
+.search-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text-primary); font: inherit; font-family: var(--font-mono); font-size: 13.5px; }
+.search-input::placeholder { color: var(--text-muted); }
+.search-clear { border: none; background: var(--surface-2); color: var(--text-muted); border-radius: 999px; width: 20px; height: 20px; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color 0.15s ease, background 0.15s ease; }
+.search-clear:hover { color: var(--text-primary); background: var(--surface-3); }
+.command-hint { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.table-empty { padding: 26px; text-align: center; color: var(--text-muted); font-size: 13px; font-family: var(--font-mono); grid-column: 1 / -1; }
+
+/* ---------------- Market data table (SVP + Directors) ---------------- */
+.table-scroll { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-card); transition: box-shadow 0.25s ease; }
+.table-scroll:hover { box-shadow: var(--shadow-lift); }
+table.market { border-collapse: collapse; width: 100%; min-width: 940px; background: var(--surface-1); font-family: var(--font-mono); }
+table.market thead th {
+  position: sticky; top: 0; background: var(--surface-3); z-index: 2;
+  text-align: right; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-muted); padding: 14px 16px; border-bottom: 1px solid var(--border-strong);
+  cursor: pointer; user-select: none; white-space: nowrap; transition: color 0.15s ease;
+}
+table.market thead th:hover { color: var(--text-primary); }
+table.market thead th.sortable.active { color: var(--gold-bright); }
+table.market thead th .caret { font-size: 9px; margin-left: 3px; opacity: 0.85; }
+table.market thead th:first-child, table.market tbody td:first-child { position: sticky; left: 0; z-index: 3; text-align: left; background: var(--surface-3); box-shadow: 1px 0 0 var(--border-strong); }
+table.market tbody td:first-child { background: var(--surface-1); }
+table.market tbody tr:nth-child(even) td { background-color: var(--zebra); }
+table.market tbody tr:nth-child(even) td:first-child { background-color: var(--zebra); }
+table.market tbody tr:hover td:first-child { background: var(--surface-2); }
+table.market tbody td { padding: 15px 16px; text-align: right; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--gridline); white-space: nowrap; transition: background-color 0.25s ease; }
+table.market tbody tr:last-child td { border-bottom: none; }
+table.market tbody tr:hover td { background: var(--surface-2); }
+table.market tbody tr:hover td:first-child { background: var(--surface-2); }
+table.market tbody tr.top-row td:first-child { box-shadow: 2px 0 0 var(--gold-bright), 1px 0 0 var(--border-strong), 0 0 18px -4px rgba(201,160,78,0.5); }
+
+.sym-cell { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); }
+.sym-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 6px currentColor; }
+.sym-text { display: flex; flex-direction: column; line-height: 1.28; }
+.sym-code { font-family: var(--font-mono); font-weight: 800; font-size: 13px; letter-spacing: 0.03em; }
+.sym-name { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+.hot-chip { font-size: 10px; color: var(--gold-bright); font-weight: 700; margin-left: 4px; }
+.chg-cell.up { color: var(--good); }
+.chg-cell.down { color: var(--critical); }
+.chg-cell .arrow { font-size: 10px; }
+.spark-cell { padding-top: 6px; padding-bottom: 6px; }
+.spark-svg { display: block; }
+@keyframes flashUp { 0% { background-color: rgba(76,175,110,0.28); } 100% { background-color: transparent; } }
+@keyframes flashDown { 0% { background-color: rgba(207,85,85,0.26); } 100% { background-color: transparent; } }
+.flash-up { animation: flashUp 1.1s ease-out; }
+.flash-down { animation: flashDown 1.1s ease-out; }
+
+/* ---------------- Director vs Director ---------------- */
+.dvd-panel { background: linear-gradient(170deg, var(--surface-1), #101114); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 30px; box-shadow: var(--shadow-card); transition: box-shadow 0.25s ease; }
+.dvd-panel:hover { box-shadow: var(--shadow-lift); }
+.dvd-metric-tabs {
+  display: flex; flex-wrap: nowrap; gap: 7px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); margin-bottom: 22px;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none;
+}
+.dvd-metric-tabs::-webkit-scrollbar { display: none; }
+.dvd-metric-tabs .lb-tab { flex: none; }
+.dvd-compare-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+.dvd-total-block.them { text-align: right; }
+.dvd-col-title { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.dvd-total-block.us .dvd-col-title { color: var(--steel-bright); }
+.dvd-total-block.them .dvd-col-title { color: var(--crimson-bright); }
+.dvd-col-total { font-family: var(--font-mono); font-size: 32px; font-weight: 800; margin-top: 5px; letter-spacing: -0.01em; }
+.dvd-col-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.dvd-vs-badge {
+  font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-primary);
+  background: linear-gradient(145deg, var(--surface-3), var(--surface-1)); border: 1px solid var(--border-strong);
+  border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 4px rgba(201,160,78,0.06), 0 6px 18px -8px rgba(0,0,0,0.7);
+}
+.dvd-bar { height: 9px; border-radius: 999px; overflow: hidden; background: var(--gridline); display: flex; margin: 18px 0 24px; border: 1px solid var(--border); }
+.dvd-bar-us { background: linear-gradient(90deg, #3a5f89, var(--steel-bright)); }
+.dvd-bar-them { background: linear-gradient(90deg, var(--crimson), var(--crimson-bright)); }
+.dvd-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .dvd-columns { grid-template-columns: 1fr; } }
+.dvd-list { display: flex; flex-direction: column; gap: 7px; }
+.dvd-row { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 11px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.dvd-row:hover { transform: translateX(3px); box-shadow: var(--shadow-lift); border-color: var(--border-strong); }
+.dvd-rank { font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--text-muted); text-align: center; }
+.dvd-row-info { min-width: 0; }
+.dvd-row-name { font-weight: 700; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); }
+.dvd-sym { color: var(--text-muted); font-weight: 600; font-family: var(--font-mono); font-size: 11px; }
+.dvd-bar-track { height: 4px; background: var(--gridline); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+.dvd-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s cubic-bezier(.2,.9,.2,1); }
+.dvd-row-value { font-family: var(--font-mono); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+
+/* ---------------- Segmented pill tabs (reused by Director vs Director) ---------------- */
+.lb-tab { font: inherit; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--silver); cursor: pointer; white-space: nowrap; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.lb-tab:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.lb-tab.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #2a1f06; border-color: transparent; font-weight: 800;
+  box-shadow: 0 4px 16px -6px rgba(201,160,78,0.6);
+}
+
+/* ---------------- Badge / award catalog ---------------- */
+.badge-catalog { display: flex; flex-wrap: wrap; gap: 14px; }
+.badge-card { flex: 1 1 190px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.badge-card:hover { transform: translateY(-3px); }
+.badge-card.legendary { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); box-shadow: 0 8px 24px -12px rgba(201,160,78,0.5); }
+.badge-card.epic { border-color: color-mix(in srgb, var(--series-5) 45%, var(--border)); box-shadow: 0 8px 24px -12px rgba(144,133,233,0.4); }
+.badge-card.rare { border-color: color-mix(in srgb, var(--series-2) 40%, var(--border)); box-shadow: 0 8px 24px -12px rgba(25,158,112,0.35); }
+.badge-card-top { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.badge-card-desc { font-size: 12px; color: var(--text-secondary); margin-top: 7px; font-family: var(--font-mono); }
+.badge-card-holder { font-size: 11px; color: var(--text-muted); margin-top: 9px; font-family: var(--font-mono); }
+.badge-rarity { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 9px; display: inline-block; font-family: var(--font-mono); }
+.badge-card.legendary .badge-rarity { color: var(--gold-bright); }
+.badge-card.epic .badge-rarity { color: var(--series-5); }
+.badge-card.rare .badge-rarity { color: var(--series-2); }
+
+/* ---------------- Admin panel ---------------- */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.overlay.open { display: flex; }
+.panel { background: linear-gradient(170deg, var(--surface-2), var(--surface-1)); border-radius: var(--radius-lg); width: 100%; max-width: 640px; max-height: 86vh; overflow-y: auto; padding: 28px 30px; box-shadow: var(--shadow-lift); border: 1px solid var(--border-strong); }
+.panel h2 { font-size: 18px; margin: 0 0 6px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+.panel .panel-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono); }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 16px; }
+@media (max-width: 560px) { .field-grid { grid-template-columns: 1fr 1fr; } }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 10.5px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-family: var(--font-mono); }
+.field input { font: inherit; font-family: var(--font-mono); font-size: 13px; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); transition: border-color 0.15s ease; }
+.field input:focus { outline: none; border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+.panel-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; }
+.field-section-label { grid-column: 1 / -1; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-bright); margin-top: 14px; font-family: var(--font-mono); }
+
+/* ---------------- Toast (tier unlock celebration) ---------------- */
+.toast-wrap { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); z-index: 80; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.toast {
+  background: linear-gradient(150deg, var(--surface-3), var(--surface-2)); border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+  box-shadow: 0 0 28px rgba(201,160,78,0.35), var(--shadow-lift); border-radius: 999px; padding: 11px 22px; font-weight: 700; font-size: 13px;
+  color: var(--text-primary); display: flex; align-items: center; gap: 8px; font-family: var(--font-mono);
+  animation: toastIn 0.4s cubic-bezier(.2,.9,.2,1), toastOut 0.35s ease 2.6s forwards;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateY(-14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+
+/* ---------------- Confetti ---------------- */
+.confetti-piece { position: fixed; top: -12px; width: 8px; height: 14px; z-index: 90; pointer-events: none; animation: confettiFall linear forwards; border-radius: 2px; }
+@keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(540deg); opacity: 0.85; } }
+
+footer.foot { text-align: center; font-size: 11.5px; color: var(--text-muted); margin-top: 56px; font-family: var(--font-mono); letter-spacing: 0.02em; }
+
+/* ---------------- Entrance animation ---------------- */
+@keyframes sectionIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.wrap > .transmission, .wrap > .table-scroll, .wrap > .chart-card,
+.wrap > .dvd-panel, .wrap > .badge-catalog, .wrap > .command-bar {
+  animation: sectionIn 0.5s cubic-bezier(.2,.9,.2,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrap > * { animation: none !important; }
+  .arena { animation: none !important; }
+  .brand .mark, .arena-vs span, .sync-dot { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Ambient scene texture: vignette + grain, sits behind everything -->
+<div class="scene" aria-hidden="true">
+  <div class="scene-glow g1"></div>
+  <div class="scene-glow g2"></div>
+  <div class="scene-grain"></div>
+</div>
+
+<!-- Slim glass masthead -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="mark">🏁</div>
+      <div class="brand-text">
+        <span class="brand-title">Mortgage Showdown</span>
+        <span class="brand-sub">Live desk · <span id="monthLabel"></span></span>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="sync-pill"><span class="sync-dot"></span><span id="syncTime">Session live</span></div>
+      <button class="btn icon" id="soundToggle" title="Toggle sound">🔇</button>
+      <button class="btn primary" id="openAdminBtn">Update Numbers</button>
+    </div>
+  </div>
+</header>
+
+<!-- Ticker tape -->
+<div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
+
+<!-- ============== ARENA — full-bleed hero ============== -->
+<section class="arena">
+  <div class="arena-kicker">NYSE: BARBA · ZORAN — Head&#8209;to&#8209;head this month</div>
+  <h1 class="arena-title" id="heroHeadline">—</h1>
+  <p class="arena-sub" id="heroSub">—</p>
+
+  <div class="arena-scoreboard">
+    <div class="arena-side barba">
+      <div class="arena-watermark">BARBA</div>
+      <div class="arena-side-inner">
+        <div class="arena-tag">Team Barba</div>
+        <div class="arena-price" id="quoteUsPrice">—</div>
+        <div class="quote-chg" id="quoteUsChg">—</div>
+      </div>
+    </div>
+    <div class="arena-vs"><span>VS</span></div>
+    <div class="arena-side zoran">
+      <div class="arena-watermark">ZORAN</div>
+      <div class="arena-side-inner">
+        <div class="arena-tag">Team Zoran</div>
+        <div class="arena-price" id="quoteThemPrice">—</div>
+        <div class="quote-chg" id="quoteThemChg">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- Transmission / activity log -->
+  <div class="transmission" id="activityTicker"></div>
+
+  <!-- 01 — The Matchup -->
+  <div class="chapter">
+    <div class="chapter-index">01</div>
+    <div class="chapter-copy">
+      <div class="chapter-title">The Matchup</div>
+      <div class="chapter-sub" id="matchupSub">All 9 tracked metrics, live</div>
+    </div>
+    <div class="chapter-tools range-tabs">
+      <button class="range-tab active" id="tabMatchupHistorical">Historical</button>
+      <button class="range-tab" id="tabMatchupIntraday">Intraday</button>
+    </div>
+  </div>
+  <div class="table-scroll"><table class="market" id="svpTable"></table></div>
+
+  <!-- 02 — Volume Trend -->
+  <div class="chapter">
+    <div class="chapter-index">02</div>
+    <div class="chapter-copy">
+      <div class="chapter-title">Volume Trend</div>
+      <div class="chapter-sub">Application volume over time</div>
+    </div>
+    <div class="chapter-tools range-tabs">
+      <button class="range-tab active" id="tabHistorical">Historical</button>
+      <button class="range-tab" id="tabIntraday">Intraday</button>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="legend">
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--series-1)"></span>Team Barba</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--series-6)"></span>Team Zoran</div>
+    </div>
+    <div class="chart-svg-wrap" id="trendWrap">
+      <svg class="chart-svg" id="trendSvg"></svg>
+      <div class="tooltip" id="trendTooltip"></div>
+    </div>
+  </div>
+
+  <!-- Command search -->
+  <div class="command-bar">
+    <div class="command-input">
+      <span class="search-icon">🔎</span>
+      <input type="text" id="directorSearch" class="search-input" placeholder="Search directors by name or symbol…" autocomplete="off" />
+      <button class="search-clear" id="clearSearchBtn" style="display:none;">✕</button>
+    </div>
+    <div class="command-hint">Filters the Director vs Director roster below</div>
+  </div>
+
+  <!-- 03 — Director vs Director -->
+  <div class="chapter">
+    <div class="chapter-index">03</div>
+    <div class="chapter-copy">
+      <div class="chapter-title">Director vs Director</div>
+      <div class="chapter-sub" id="dvdSub">Team Barba vs Team Zoran, 9 report to Barba, 10 to Zoran, live</div>
+    </div>
+    <div class="chapter-tools range-tabs">
+      <button class="range-tab active" id="tabDvdHistorical">Historical</button>
+      <button class="range-tab" id="tabDvdIntraday">Intraday</button>
+    </div>
+  </div>
+  <div class="dvd-panel">
+    <div class="dvd-metric-tabs" id="dvdMetricTabs"></div>
+    <div class="dvd-compare-row">
+      <div class="dvd-total-block us">
+        <div class="dvd-col-title">Team Barba</div>
+        <div class="dvd-col-total tabular" id="dvdUsTotal">—</div>
+        <div class="dvd-col-sub" id="dvdUsAvg"></div>
+      </div>
+      <div class="dvd-vs-badge">VS</div>
+      <div class="dvd-total-block them">
+        <div class="dvd-col-title">Team Zoran</div>
+        <div class="dvd-col-total tabular" id="dvdThemTotal">—</div>
+        <div class="dvd-col-sub" id="dvdThemAvg"></div>
+      </div>
+    </div>
+    <div class="dvd-bar"><div class="dvd-bar-us" id="dvdBarUs"></div><div class="dvd-bar-them" id="dvdBarThem"></div></div>
+    <div class="dvd-columns">
+      <div class="dvd-list" id="dvdUsList"></div>
+      <div class="dvd-list" id="dvdThemList"></div>
+    </div>
+  </div>
+
+  <!-- 04 — Market Awards -->
+  <div class="chapter">
+    <div class="chapter-index">04</div>
+    <div class="chapter-copy">
+      <div class="chapter-title">Market Awards</div>
+      <div class="chapter-sub">Earned automatically from performance</div>
+    </div>
+  </div>
+  <div class="badge-catalog" id="badgeCatalog"></div>
+
+  <footer class="foot">Mortgage Showdown · demo data, refreshes automatically · click &ldquo;Update Numbers&rdquo; to edit the SVP board</footer>
+</div>
+
+<!-- Admin overlay -->
+<div class="overlay" id="adminOverlay">
+  <div class="panel">
+    <h2>Update numbers</h2>
+    <div class="panel-sub">Hand-edit this month's SVP-level figures. Saved to your browser and layered over the demo data.</div>
+    <div class="field-grid" id="adminFieldGrid"></div>
+    <div class="panel-actions">
+      <button class="btn" id="resetAdminBtn">Reset to demo data</button>
+      <button class="btn" id="closeAdminBtn">Cancel</button>
+      <button class="btn primary" id="saveAdminBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * data.js — Mortgage Showdown demo data
+ * ---------------------------------------------------------------
+ * Everything the dashboard renders comes from the DASHBOARD_DATA
+ * object below. This file ships with realistic DEMO numbers so the
+ * app looks and feels right out of the box.
+ *
+ * TO PLUG IN REAL DATA LATER:
+ *   Replace this static object with a fetch() to your loan
+ *   origination system / CRM / spreadsheet export, shaped exactly
+ *   like DASHBOARD_DATA below, then call renderAll() (see js/app.js).
+ *   Nothing else in the app needs to change.
+ *
+ * The in-app "Update Numbers" panel lets Barba hand-edit the SVP-level
+ * figures without touching code — edits are saved to the browser's
+ * localStorage and layered on top of this file automatically.
+ * ---------------------------------------------------------------
+ */
+
+// The 9 tracked metrics, in the exact order the desk wants them —
+// mirrors the real production report's column order. `type` drives
+// formatting ("count" = plain integer, "currency" = $ compact).
+const METRIC_DEFS = [
+  { key: "allocations", label: "Allocations", type: "count", desc: "Leads allocated to this desk this period" },
+  { key: "creditPulls", label: "Credit Pulls", type: "count", desc: "Credit reports pulled on allocated leads" },
+  { key: "pal", label: "PAL", type: "count", desc: "Pre-Approval Letters issued" },
+  { key: "upgradedApprovals", label: "Upgraded Approvals", type: "count", desc: "Approvals upgraded to a fuller underwrite" },
+  { key: "locks", label: "Locks", type: "count", desc: "Interest rate locks taken" },
+  { key: "applications", label: "Applications", type: "count", desc: "Completed loan applications" },
+  { key: "applicationVolume", label: "Application Volume ($)", type: "currency", desc: "Total dollar volume of applications submitted — the desk's headline number" },
+  { key: "folders", label: "Folders", type: "count", desc: "Loan files opened (folders)" },
+  { key: "folderVolume", label: "Folder Volume ($)", type: "currency", desc: "Total dollar volume of opened loan folders" },
+];
+
+// The metric used as the "last price" everywhere a single headline
+// number is needed — hero quote, chg%, sort default, trend chart.
+const PRIMARY_METRIC = "applicationVolume";
+
+/** Seeded PRNG so the demo dataset looks the same every reload (mulberry32). */
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Generates one entity's 9-metric funnel from a strength `scale` (~0.5–1.4). */
+function genMetrics(scale, rand) {
+  const allocations = Math.round((210 + rand() * 150) * scale);
+  const creditPulls = Math.round(allocations * (0.60 + rand() * 0.14));
+  const pal = Math.round(creditPulls * (0.52 + rand() * 0.16));
+  const upgradedApprovals = Math.round(pal * (0.48 + rand() * 0.20));
+  const locks = Math.round(upgradedApprovals * (0.55 + rand() * 0.22));
+  const applications = Math.round(locks * (0.80 + rand() * 0.40));
+  const avgLoanSize = 330000 + rand() * 95000;
+  const applicationVolume = Math.round(applications * avgLoanSize * (0.82 + rand() * 0.3));
+  const folders = Math.round(applications * (0.52 + rand() * 0.26));
+  const folderVolume = Math.round(folders * avgLoanSize * (0.88 + rand() * 0.24));
+  return { allocations, creditPulls, pal, upgradedApprovals, locks, applications, applicationVolume, folders, folderVolume };
+}
+
+function genSparkline(seedRand, points = 14) {
+  const out = [];
+  let v = 40 + seedRand() * 20;
+  for (let i = 0; i < points; i++) {
+    v = Math.max(5, v + (seedRand() - 0.46) * 14);
+    out.push(Math.round(v));
+  }
+  return out;
+}
+
+// The directors are built first, then the SVP board ("sites") is derived
+// by summing each team's own directors — this is the single source of
+// truth. The Matchup (#1) and Director vs Director (#3) can never show
+// different numbers for the same metric because they now come from the
+// exact same underlying data.
+const _directors = buildDirectors();
+
+/** Sums every tracked metric across one team's directors. */
+function sumDirectorMetrics(directors, team) {
+  const sums = {};
+  METRIC_DEFS.forEach((m) => { sums[m.key] = 0; });
+  directors.filter((d) => d.team === team).forEach((d) => {
+    METRIC_DEFS.forEach((m) => { sums[m.key] += d[m.key]; });
+  });
+  return sums;
+}
+
+const DASHBOARD_DATA = {
+  meta: {
+    monthLabel: "July 2026",
+    lastUpdated: new Date().toISOString(),
+  },
+
+  metricDefs: METRIC_DEFS,
+  primaryMetric: PRIMARY_METRIC,
+
+  // The two competing sites (SVP board). "us" is always Team Barba.
+  // Values are the live sum of that team's directors (see sumDirectorMetrics
+  // above) so this always agrees with Director vs Director.
+  sites: {
+    us: {
+      id: "barba", symbol: "BARBA", name: "Team Barba", leader: "Barba",
+      colorVar: "--series-1",
+      ...sumDirectorMetrics(_directors, "us"),
+      volumeGoal: 175000000,
+    },
+    them: {
+      id: "zoran", symbol: "ZORAN", name: "Team Zoran", leader: "Zoran",
+      colorVar: "--series-6",
+      ...sumDirectorMetrics(_directors, "them"),
+      volumeGoal: 175000000,
+    },
+  },
+
+  // Historical (1M) daily series — the desk's usual view.
+  trend: buildTrend(),
+  // Intraday (1D) series from market open (9:30) to now — ticks live.
+  intraday: buildIntraday(),
+
+  // The directors — 9 report to Barba, 10 to Zoran. Same metric set as
+  // the SVP board, plus a symbol + sparkline for the market-table look.
+  directors: _directors,
+
+  // Reward tiers unlocked as Team Barba climbs toward volumeGoal.
+  tiers: [
+    { key: "bronze", label: "Bronze", threshold: 0.65, reward: "Team lunch on Barba", icon: "🥉" },
+    { key: "silver", label: "Silver", threshold: 0.80, reward: "$250 bonus per director", icon: "🥈" },
+    { key: "gold", label: "Gold", threshold: 0.92, reward: "$500 bonus + half-day Friday", icon: "🥇" },
+    { key: "platinum", label: "Platinum", threshold: 1.0, reward: "$1,000 bonus + beat Zoran trophy", icon: "💎" },
+  ],
+
+  // Achievement / market-award catalog: id -> display info.
+  badgeCatalog: {
+    "top-closer": { label: "Top Closer", icon: "🏆", desc: "Highest Application Volume this month", rarity: "legendary" },
+    "zoran-slayer": { label: "Zoran Slayer", icon: "💥", desc: "Biggest single folder that beat a Zoran director's best", rarity: "legendary" },
+    "most-improved": { label: "Most Improved", icon: "📈", desc: "Biggest % growth vs. last month", rarity: "rare" },
+    "speed-demon": { label: "Speed Demon", icon: "⚡", desc: "Fastest Lock-to-Application turnaround", rarity: "rare" },
+    "century-club": { label: "Century Club", icon: "💯", desc: "100+ Folders opened, career", rarity: "epic" },
+  },
+
+  // Seed rows for the ticker tape / activity feed.
+  activitySeed: [
+    { icon: "🏆", text: "Jeremy Beasley leads all directors in Application Volume this month." },
+    { icon: "💥", text: "Alexander Shrum posted a $410K folder, biggest of the week." },
+    { icon: "🥈", text: "Team Barba crossed the Silver tier — $250 bonus unlocked for everyone." },
+  ],
+};
+
+function buildDirectors() {
+  const roster = [
+    { name: "Darren Keyton", symbol: "KEYT", team: "us", scale: 1.15, badges: ["century-club"] },
+    { name: "Hadi Haidar", symbol: "HAID", team: "us", scale: 0.85, badges: [] },
+    { name: "Jeremy Beasley", symbol: "BEAS", team: "us", scale: 1.30, badges: ["top-closer"] },
+    { name: "John Kinville", symbol: "KINV", team: "us", scale: 0.70, badges: [] },
+    { name: "Mike Assi", symbol: "ASSI", team: "us", scale: 1.05, badges: [] },
+    { name: "Ryan Murphy", symbol: "MURP", team: "us", scale: 0.95, badges: ["most-improved"] },
+    { name: "Stuart Allan", symbol: "ALLA", team: "us", scale: 0.60, badges: [] },
+    { name: "West Dewitt", symbol: "DEWI", team: "us", scale: 1.20, badges: [] },
+    { name: "Zachary Schroering", symbol: "SCHR", team: "us", scale: 0.78, badges: [] },
+    { name: "Adam Mallah", symbol: "MALL", team: "them", scale: 0.95, badges: [] },
+    { name: "Alexander Shrum", symbol: "SHRU", team: "them", scale: 1.32, badges: ["zoran-slayer"] },
+    { name: "Andre Rakas", symbol: "RAKA", team: "them", scale: 0.68, badges: [] },
+    { name: "Brett Fillmore", symbol: "FILL", team: "them", scale: 1.10, badges: ["speed-demon"] },
+    { name: "David Pietras", symbol: "PIET", team: "them", scale: 0.78, badges: [] },
+    { name: "Emily King", symbol: "KING", team: "them", scale: 1.18, badges: [] },
+    { name: "Michael Valenti", symbol: "VALE", team: "them", scale: 0.60, badges: [] },
+    { name: "Nicholas Sacco", symbol: "SACC", team: "them", scale: 0.88, badges: [] },
+    { name: "Phillip Hogan", symbol: "HOGA", team: "them", scale: 1.02, badges: [] },
+    { name: "Trevor Davis", symbol: "DAVI", team: "them", scale: 0.72, badges: [] },
+  ];
+  return roster.map((r, i) => {
+    const rand = mulberry32(1000 + i * 97);
+    const metrics = genMetrics(r.scale, rand);
+    return {
+      ...r,
+      ...metrics,
+      sparkline: genSparkline(rand),
+      streak: rand() > 0.62 ? 1 + Math.floor(rand() * 4) : 0,
+    };
+  });
+}
+
+/** Generates 30 days of gently-trending, noisy demo application-volume data. */
+function buildTrend() {
+  const days = 30;
+  const out = [];
+  let us = 780000;
+  let them = 840000;
+  const today = new Date();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    us = Math.max(200000, us + (Math.random() - 0.42) * 220000);
+    them = Math.max(200000, them + (Math.random() - 0.48) * 210000);
+    out.push({
+      date: d.toISOString().slice(0, 10),
+      us: Math.round(us),
+      them: Math.round(them),
+    });
+  }
+  return out;
+}
+
+/** Generates today's intraday series from market open (9:30) to now, 15-min bars. */
+function buildIntraday() {
+  const out = [];
+  const now = new Date();
+  const start = new Date(now);
+  start.setHours(9, 30, 0, 0);
+  let us = 0, them = 0;
+  let t = new Date(start);
+  while (t <= now) {
+    us += Math.max(0, Math.random() - 0.32) * 190000;
+    them += Math.max(0, Math.random() - 0.38) * 175000;
+    out.push({ time: t.toISOString(), us: Math.round(us), them: Math.round(them) });
+    t = new Date(t.getTime() + 15 * 60000);
+  }
+  if (out.length < 3) {
+    out.length = 0;
+    for (let i = 0; i < 4; i++) {
+      const t2 = new Date(start.getTime() + i * 45 * 60000);
+      out.push({ time: t2.toISOString(), us: Math.round(i * 95000 * Math.random()), them: Math.round(i * 88000 * Math.random()) });
+    }
+  }
+  return out;
+}
+
+</script>
+<script>
+/**
+ * app.js — Mortgage Showdown (NYSE trading-terminal edition)
+ * Renders the SVP board (Barba vs Zoran), a scrolling ticker tape, a
+ * historical/intraday trend chart, the Director vs Director comparison
+ * (Team Barba vs Team Zoran, 9 directors report to Barba and 10 to Zoran),
+ * and achievement awards.
+ */
+
+const STORAGE_KEY = "mortgageShowdown.overrides.v2";
+const THEME_KEY = "mortgageShowdown.theme";
+const SOUND_KEY = "mortgageShowdown.sound";
+
+let state = null;
+let prevCells = {};          // "entityId:metricKey" -> last rendered raw value (for flash)
+let soundOn = false;
+let audioCtx = null;
+let chartRange = "historical"; // "historical" | "intraday"
+let matchupRange = "historical"; // "historical" | "intraday" — The Matchup (#1)
+let dvdRange = "historical";     // "historical" | "intraday" — Director vs Director (#3)
+let directorSearchTerm = "";
+let dvdMetric = "applicationVolume";
+
+/**
+ * Reads a metric off an entity for the given range mode.
+ * "historical" = the full month-to-date cumulative figure (as stored).
+ * "intraday"   = just today's session activity — the amount gained
+ * since the session-open snapshot captured in buildState().
+ */
+function metricValue(entity, key, mode) {
+  const raw = entity[key] || 0;
+  if (mode !== "intraday") return raw;
+  const open = (entity._openAll && entity._openAll[key]) || 0;
+  return Math.max(0, raw - open);
+}
+
+function matchesSearch(d) {
+  if (!directorSearchTerm) return true;
+  const q = directorSearchTerm.toLowerCase();
+  return d.name.toLowerCase().includes(q) || d.symbol.toLowerCase().includes(q);
+}
+
+// ---------------------------------------------------------------
+// Formatting helpers
+// ---------------------------------------------------------------
+const fmtUSDCompact = (n) =>
+  "$" + (Math.abs(n) / 1_000_000 >= 1
+    ? (n / 1_000_000).toFixed(2).replace(/\.00$/, "") + "M"
+    : (n / 1000).toFixed(0) + "K");
+const fmtUSDFull = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+const fmtCell = (val, type) => (type === "currency" ? fmtUSDCompact(val) : fmtInt(val));
+
+function animateNumber(el, to, formatFn, duration = 700) {
+  if (!el) return;
+  const from = Number(el.dataset.raw || 0);
+  el.dataset.raw = to;
+  if (Math.abs(to - from) < 0.5) { el.textContent = formatFn(to); return; }
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = formatFn(from + (to - from) * eased);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ---------------------------------------------------------------
+// Data load / persistence
+// ---------------------------------------------------------------
+function loadOverrides() {
+  try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; }
+  catch { return null; }
+}
+function saveOverrides(o) { localStorage.setItem(STORAGE_KEY, JSON.stringify(o)); }
+function clearOverrides() { localStorage.removeItem(STORAGE_KEY); }
+function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function buildState() {
+  const base = deepClone(DASHBOARD_DATA);
+  const overrides = loadOverrides();
+  if (overrides) {
+    Object.assign(base.sites.us, overrides.us || {});
+    Object.assign(base.sites.them, overrides.them || {});
+    if (overrides.goal) { base.sites.us.volumeGoal = overrides.goal; base.sites.them.volumeGoal = overrides.goal; }
+  }
+  base.sites.us.sparkline = base.trend.slice(-14).map((d) => d.us);
+  base.sites.them.sparkline = base.trend.slice(-14).map((d) => d.them);
+  base.sites.us._open = base.sites.us[base.primaryMetric];
+  base.sites.them._open = base.sites.them[base.primaryMetric];
+  base.sites.us._openAll = captureOpenSnapshot(base.sites.us, base.metricDefs);
+  base.sites.them._openAll = captureOpenSnapshot(base.sites.them, base.metricDefs);
+  base.directors.forEach((d) => {
+    d._open = d[base.primaryMetric];
+    d._openAll = captureOpenSnapshot(d, base.metricDefs);
+  });
+  base.activityFeed = base.activitySeed.map((e) => ({ ...e, ts: Date.now() - Math.random() * 9 * 60000 }));
+  return base;
+}
+
+/** Snapshots every tracked metric on an entity — the "session open" baseline used for Intraday mode. */
+function captureOpenSnapshot(entity, metricDefs) {
+  const open = {};
+  metricDefs.forEach((m) => { open[m.key] = entity[m.key]; });
+  return open;
+}
+
+function chgPct(entity) {
+  const open = entity._open;
+  if (!open) return 0;
+  return (entity[state.primaryMetric] - open) / open;
+}
+
+// ---------------------------------------------------------------
+// Sound (single dark "command center" theme — no theme switching)
+// ---------------------------------------------------------------
+function initSound() { soundOn = localStorage.getItem(SOUND_KEY) === "on"; updateSoundIcon(); }
+function toggleSound() {
+  soundOn = !soundOn;
+  localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off");
+  updateSoundIcon();
+  if (soundOn) playChime([392, 523.25]);
+}
+function updateSoundIcon() {
+  const btn = document.getElementById("soundToggle");
+  if (btn) btn.textContent = soundOn ? "🔊" : "🔇";
+}
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playChime(freqs = [523.25, 659.25, 783.99]) {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx(); const now = ctx.currentTime;
+    freqs.forEach((freq, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      osc.connect(gain); gain.connect(ctx.destination);
+      const t0 = now + i * 0.1;
+      gain.gain.setValueAtTime(0, t0);
+      gain.gain.linearRampToValueAtTime(0.16, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.4);
+      osc.start(t0); osc.stop(t0 + 0.42);
+    });
+  } catch { /* audio unavailable */ }
+}
+
+// ---------------------------------------------------------------
+// Confetti + toast
+// ---------------------------------------------------------------
+function spawnConfetti(count = 70) {
+  const colors = ["var(--gold)", "var(--series-6)", "var(--series-1)", "var(--silver)"];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (2.2 + Math.random() * 1.6) + "s";
+    el.style.opacity = String(0.75 + Math.random() * 0.25);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4200);
+  }
+}
+function showToast(text) {
+  let wrap = document.getElementById("toastWrap");
+  if (!wrap) { wrap = document.createElement("div"); wrap.id = "toastWrap"; wrap.className = "toast-wrap"; document.body.appendChild(wrap); }
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = text;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ---------------------------------------------------------------
+// Activity feed
+// ---------------------------------------------------------------
+function pushActivity(text, icon = "💰") {
+  state.activityFeed.unshift({ icon, text, ts: Date.now() });
+  state.activityFeed = state.activityFeed.slice(0, 6);
+}
+function timeAgo(ts) {
+  const s = Math.round((Date.now() - ts) / 1000);
+  if (s < 45) return "just now";
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m}m ago`;
+  return `${Math.round(m / 60)}h ago`;
+}
+function renderTicker() {
+  const el = document.getElementById("activityTicker");
+  if (!el) return;
+  el.innerHTML = state.activityFeed.map((e) => `
+    <div class="ticker-row">
+      <span>${e.icon}</span>
+      <span>${e.text}</span>
+      <span class="t-time">${timeAgo(e.ts)}</span>
+    </div>`).join("");
+}
+
+// ---------------------------------------------------------------
+// Ticker tape (top marquee)
+// ---------------------------------------------------------------
+function renderTickerTape() {
+  const entities = [state.sites.us, state.sites.them, ...state.directors];
+  const items = entities.map((e) => {
+    const chg = chgPct(e);
+    const cls = chg > 0.0005 ? "up" : chg < -0.0005 ? "down" : "";
+    const arrow = chg > 0.0005 ? "▲" : chg < -0.0005 ? "▼" : "●";
+    return `<span class="tape-item"><span class="sym">${e.symbol}</span><span class="tabular">${fmtUSDCompact(e[state.primaryMetric])}</span><span class="chg ${cls}"><span class="arrow">${arrow}</span>${(chg * 100).toFixed(1)}%</span></span>`;
+  }).join("");
+  const track = document.getElementById("tapeTrack");
+  if (track) track.innerHTML = items + items; // duplicated for a seamless CSS loop
+}
+
+// ---------------------------------------------------------------
+// Hero quote banner
+// ---------------------------------------------------------------
+function renderHero() {
+  const us = state.sites.us, them = state.sites.them;
+  const gap = us[state.primaryMetric] - them[state.primaryMetric];
+  const ahead = gap >= 0;
+
+  document.getElementById("heroHeadline").innerHTML = ahead
+    ? `<span class="lead-us">Team Barba is ahead</span> by ${fmtUSDCompact(Math.abs(gap))}`
+    : `<span class="lead-them">Team Zoran is ahead</span> by ${fmtUSDCompact(Math.abs(gap))}`;
+  document.getElementById("heroSub").textContent =
+    `${state.meta.monthLabel} · Application Volume, head-to-head. Every folder moves the tape.`;
+
+  animateNumber(document.getElementById("quoteUsPrice"), us[state.primaryMetric], fmtUSDCompact);
+  animateNumber(document.getElementById("quoteThemPrice"), them[state.primaryMetric], fmtUSDCompact);
+
+  const usChg = chgPct(us), themChg = chgPct(them);
+  const setChg = (id, chg) => {
+    const el = document.getElementById(id);
+    const cls = chg > 0.0005 ? "up" : chg < -0.0005 ? "down" : "";
+    const arrow = chg > 0.0005 ? "▲" : chg < -0.0005 ? "▼" : "●";
+    el.className = "quote-chg " + cls;
+    el.innerHTML = `${arrow} ${(chg * 100).toFixed(1)}% today`;
+  };
+  setChg("quoteUsChg", usChg);
+  setChg("quoteThemChg", themChg);
+}
+
+// ---------------------------------------------------------------
+// Sparkline SVG
+// ---------------------------------------------------------------
+function sparkSVG(points, cls) {
+  if (!points || points.length < 2) return "";
+  const W = 90, H = 26, pad = 2;
+  const min = Math.min(...points), max = Math.max(...points);
+  const range = max - min || 1;
+  const step = (W - 2 * pad) / (points.length - 1);
+  const pts = points.map((v, i) => `${(pad + i * step).toFixed(1)},${(H - pad - ((v - min) / range) * (H - 2 * pad)).toFixed(1)}`).join(" ");
+  const color = cls === "up" ? "var(--good)" : cls === "down" ? "var(--critical)" : "var(--text-muted)";
+  return `<svg class="spark-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+// ---------------------------------------------------------------
+// Market data tables (SVP board + Director board)
+// ---------------------------------------------------------------
+function cellFlashClass(id, key, val) {
+  const cacheKey = id + ":" + key;
+  const prev = prevCells[cacheKey];
+  let cls = "";
+  if (prev !== undefined && val !== prev) cls = val > prev ? "flash-up" : "flash-down";
+  prevCells[cacheKey] = val;
+  return cls;
+}
+
+function rowHTML(e, idx, highlightTop, mode = "historical") {
+  const id = e.id || e.symbol;
+  const chg = chgPct(e);
+  const chgClass = chg > 0.0005 ? "up" : chg < -0.0005 ? "down" : "";
+  const arrow = chg > 0.0005 ? "▲" : chg < -0.0005 ? "▼" : "—";
+  const dotColor = e.colorVar ? `var(${e.colorVar})` : (e.team === "us" ? "var(--series-1)" : "var(--series-6)");
+  const metricCells = state.metricDefs.map((m) => {
+    const val = metricValue(e, m.key, mode);
+    const cls = cellFlashClass(id + ":" + mode, m.key, val);
+    return `<td class="tabular ${cls}">${fmtCell(val, m.type)}</td>`;
+  }).join("");
+  return `
+    <tr class="${idx === 0 && highlightTop ? "top-row" : ""}">
+      <td>
+        <div class="sym-cell">
+          <span class="sym-dot" style="background:${dotColor}"></span>
+          <div class="sym-text">
+            <span class="sym-code">${e.symbol}${e.streak > 1 ? `<span class="hot-chip">🔥${e.streak}</span>` : ""}</span>
+            <span class="sym-name">${e.name || e.leader}</span>
+          </div>
+        </div>
+      </td>
+      <td class="spark-cell">${sparkSVG(e.sparkline, chgClass)}</td>
+      ${metricCells}
+      <td class="chg-cell tabular ${chgClass}"><span class="arrow">${arrow}</span> ${(chg * 100).toFixed(1)}%</td>
+    </tr>`;
+}
+
+function tableHeadHTML(sortable) {
+  const cols = [{ key: "symbol", label: "Symbol" }, { key: null, label: "Trend" },
+    ...state.metricDefs.map((m) => ({ key: m.key, label: m.label, desc: m.desc })),
+    { key: "chg", label: "Chg %", desc: "Change in Application Volume vs. session open" }];
+  return "<tr>" + cols.map((c) => {
+    if (!c.key) return `<th>${c.label}</th>`;
+    return `<th data-key="${c.key}"${c.desc ? ` title="${c.desc}"` : ""}>${c.label}</th>`;
+  }).join("") + "</tr>";
+}
+
+function renderSVPTable() {
+  const table = document.getElementById("svpTable");
+  const rows = [state.sites.us, state.sites.them];
+  table.innerHTML = `<thead>${tableHeadHTML(false)}</thead><tbody>${rows.map((e, i) => rowHTML(e, i, false, matchupRange)).join("")}</tbody>`;
+}
+
+function setMatchupRange(range) {
+  matchupRange = range;
+  document.getElementById("tabMatchupHistorical").classList.toggle("active", range === "historical");
+  document.getElementById("tabMatchupIntraday").classList.toggle("active", range === "intraday");
+  document.getElementById("matchupSub").textContent = range === "intraday"
+    ? "All 9 tracked metrics — today's session only"
+    : "All 9 tracked metrics, live";
+  prevCells = {};
+  renderSVPTable();
+}
+
+// ---------------------------------------------------------------
+// Trend chart (Historical / Intraday)
+// ---------------------------------------------------------------
+function setRangeTab(range) {
+  chartRange = range;
+  document.getElementById("tabHistorical").classList.toggle("active", range === "historical");
+  document.getElementById("tabIntraday").classList.toggle("active", range === "intraday");
+  renderTrendChart();
+}
+
+function renderTrendChart() {
+  const svg = document.getElementById("trendSvg");
+  const tooltip = document.getElementById("trendTooltip");
+  const data = chartRange === "intraday" ? state.intraday : state.trend;
+  const W = 1000, H = 260, padL = 40, padR = 8, padT = 12, padB = 26;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+
+  const maxVal = Math.max(1, ...data.map((d) => Math.max(d.us, d.them))) * 1.1;
+  const x = (i) => padL + (i / Math.max(1, data.length - 1)) * innerW;
+  const y = (v) => padT + innerH - (v / maxVal) * innerH;
+  const baseY = padT + innerH;
+
+  const lineFor = (key) => data.map((d, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(d[key]).toFixed(1)}`).join(" ");
+  const areaFor = (key) => `${lineFor(key)} L${x(data.length - 1).toFixed(1)},${baseY} L${x(0).toFixed(1)},${baseY} Z`;
+
+  let grid = "";
+  for (let g = 0; g <= 4; g++) {
+    const gy = padT + (innerH / 4) * g;
+    const val = maxVal * (1 - g / 4);
+    grid += `<line class="chart-gridline" x1="${padL}" x2="${W - padR}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}"/>`;
+    grid += `<text class="chart-axis-label" x="4" y="${(gy + 3).toFixed(1)}">${fmtUSDCompact(val)}</text>`;
+  }
+
+  const labelIdx = [0, Math.floor((data.length - 1) / 2), data.length - 1];
+  const fmtX = (d) => chartRange === "intraday"
+    ? new Date(d.time).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+    : new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  let xLabels = "";
+  labelIdx.forEach((i) => {
+    if (!data[i]) return;
+    xLabels += `<text class="chart-axis-label" x="${x(i).toFixed(1)}" y="${H - 4}" text-anchor="${i === 0 ? "start" : i === data.length - 1 ? "end" : "middle"}">${fmtX(data[i])}</text>`;
+  });
+
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="areaUs" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--series-1)" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="var(--series-1)" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="areaThem" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--series-6)" stop-opacity="0.2" />
+        <stop offset="100%" stop-color="var(--series-6)" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    ${grid}
+    <path class="chart-area them" d="${areaFor("them")}" />
+    <path class="chart-area us" d="${areaFor("us")}" />
+    <path class="chart-line them" d="${lineFor("them")}" />
+    <path class="chart-line us" d="${lineFor("us")}" />
+    ${xLabels}
+    <g id="hoverLayer"></g>
+    <rect id="hoverCatcher" x="${padL}" y="${padT}" width="${innerW}" height="${innerH}" fill="transparent" />
+  `;
+
+  const hoverLayer = svg.querySelector("#hoverLayer");
+  const catcher = svg.querySelector("#hoverCatcher");
+  function showAt(i) {
+    const d = data[i]; if (!d) return;
+    hoverLayer.innerHTML = `
+      <line class="crosshair-line" x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${padT}" y2="${padT + innerH}" />
+      <circle class="chart-dot" cx="${x(i).toFixed(1)}" cy="${y(d.us).toFixed(1)}" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="1.5"/>
+      <circle class="chart-dot" cx="${x(i).toFixed(1)}" cy="${y(d.them).toFixed(1)}" fill="var(--series-6)" stroke="var(--surface-1)" stroke-width="1.5"/>
+    `;
+    tooltip.innerHTML = `
+      <div class="tooltip-date">${chartRange === "intraday" ? new Date(d.time).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</div>
+      <div class="tooltip-row"><span class="tooltip-dot" style="background:var(--series-1)"></span>Team Barba · ${fmtUSDFull(d.us)}</div>
+      <div class="tooltip-row"><span class="tooltip-dot" style="background:var(--series-6)"></span>Team Zoran · ${fmtUSDFull(d.them)}</div>
+    `;
+    tooltip.style.left = (x(i) / W * 100) + "%";
+    tooltip.style.top = (y(Math.max(d.us, d.them)) / H * 100) + "%";
+    tooltip.classList.add("visible");
+  }
+  function hide() { hoverLayer.innerHTML = ""; tooltip.classList.remove("visible"); }
+  catcher.addEventListener("mousemove", (e) => {
+    const rect = svg.getBoundingClientRect();
+    const relX = ((e.clientX - rect.left) / rect.width) * W;
+    const i = Math.round(((relX - padL) / innerW) * (data.length - 1));
+    if (i >= 0 && i < data.length) showAt(i);
+  });
+  catcher.addEventListener("mouseleave", hide);
+}
+
+// ---------------------------------------------------------------
+// Director vs Director — Team Barba directors vs Team Zoran directors
+// ---------------------------------------------------------------
+function renderDvdTabs() {
+  const el = document.getElementById("dvdMetricTabs");
+  el.innerHTML = state.metricDefs.map((m) =>
+    `<button class="lb-tab ${dvdMetric === m.key ? "active" : ""}" data-metric="${m.key}" title="${m.desc || ""}">${m.label}</button>`
+  ).join("");
+  el.querySelectorAll(".lb-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      dvdMetric = btn.dataset.metric;
+      renderDvdTabs();
+      renderDvdPanel();
+    });
+  });
+}
+
+function dvdRowsHTML(list, maxVal, mode) {
+  if (!list.length) return `<div class="table-empty">No directors match “${directorSearchTerm}”.</div>`;
+  return list.map((d, i) => {
+    const teamVar = d.team === "us" ? "--series-1" : "--series-6";
+    const metricDef = state.metricDefs.find((m) => m.key === dvdMetric);
+    const val = metricValue(d, dvdMetric, mode);
+    const pct = Math.max(6, (val / (maxVal || 1)) * 100);
+    return `
+      <div class="dvd-row">
+        <div class="dvd-rank">${i + 1}</div>
+        <div class="dvd-row-info">
+          <div class="dvd-row-name">${d.name} <span class="dvd-sym">(${d.symbol})</span></div>
+          <div class="dvd-bar-track"><div class="dvd-bar-fill" style="width:${pct}%;background:var(${teamVar})"></div></div>
+        </div>
+        <div class="dvd-row-value tabular">${fmtCell(val, metricDef.type)}</div>
+      </div>`;
+  }).join("");
+}
+
+function renderDvdPanel() {
+  const metricDef = state.metricDefs.find((m) => m.key === dvdMetric);
+  const valOf = (d) => metricValue(d, dvdMetric, dvdRange);
+  const usList = state.directors.filter((d) => d.team === "us" && matchesSearch(d)).sort((a, b) => valOf(b) - valOf(a));
+  const themList = state.directors.filter((d) => d.team === "them" && matchesSearch(d)).sort((a, b) => valOf(b) - valOf(a));
+  const usTotal = usList.reduce((s, d) => s + valOf(d), 0);
+  const themTotal = themList.reduce((s, d) => s + valOf(d), 0);
+  const usAvg = usList.length ? usTotal / usList.length : 0;
+  const themAvg = themList.length ? themTotal / themList.length : 0;
+  const maxVal = Math.max(1, ...state.directors.map((d) => valOf(d)));
+
+  document.getElementById("dvdUsTotal").textContent = fmtCell(usTotal, metricDef.type);
+  document.getElementById("dvdThemTotal").textContent = fmtCell(themTotal, metricDef.type);
+  document.getElementById("dvdUsAvg").textContent = `combined (${usList.length}) · ${fmtCell(usAvg, metricDef.type)} avg`;
+  document.getElementById("dvdThemAvg").textContent = `combined (${themList.length}) · ${fmtCell(themAvg, metricDef.type)} avg`;
+
+  const totalSum = (usTotal + themTotal) || 1;
+  document.getElementById("dvdBarUs").style.width = (usTotal / totalSum * 100) + "%";
+  document.getElementById("dvdBarThem").style.width = (themTotal / totalSum * 100) + "%";
+
+  document.getElementById("dvdUsList").innerHTML = dvdRowsHTML(usList, maxVal, dvdRange);
+  document.getElementById("dvdThemList").innerHTML = dvdRowsHTML(themList, maxVal, dvdRange);
+}
+
+function setDvdRange(range) {
+  dvdRange = range;
+  document.getElementById("tabDvdHistorical").classList.toggle("active", range === "historical");
+  document.getElementById("tabDvdIntraday").classList.toggle("active", range === "intraday");
+  document.getElementById("dvdSub").textContent = range === "intraday"
+    ? "Team Barba vs Team Zoran — today's session only, live"
+    : "Team Barba vs Team Zoran, 9 report to Barba, 10 to Zoran, live";
+  renderDvdPanel();
+}
+
+// ---------------------------------------------------------------
+// Achievement / award catalog
+// ---------------------------------------------------------------
+function renderBadgeCatalog() {
+  const holderFor = (id) => {
+    const d = state.directors.find((dd) => dd.badges.includes(id));
+    return d ? `${d.symbol} · ${d.name}` : "Unclaimed";
+  };
+  document.getElementById("badgeCatalog").innerHTML = Object.entries(state.badgeCatalog).map(([id, b]) => `
+    <div class="badge-card ${b.rarity}">
+      <div class="badge-card-top">${b.icon} ${b.label}</div>
+      <div class="badge-card-desc">${b.desc}</div>
+      <div class="badge-card-holder">🏅 ${holderFor(id)}</div>
+      <div class="badge-rarity">${b.rarity}</div>
+    </div>`).join("");
+}
+
+// ---------------------------------------------------------------
+// Live simulation
+// ---------------------------------------------------------------
+function renderSyncPill() {
+  document.getElementById("syncTime").textContent =
+    "Session live · " + new Date(state.meta.lastUpdated).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+function renderLive() {
+  renderHero();
+  renderSVPTable();
+  renderDvdPanel();
+  renderTickerTape();
+  renderTicker();
+  renderSyncPill();
+}
+
+function bumpEntity(e) {
+  const bump = Math.round(12000 + Math.random() * 130000);
+  e.applicationVolume += bump;
+  if (Math.random() < 0.5) e.applications += 1;
+  if (Math.random() < 0.3) e.folders += 1;
+  if (Math.random() < 0.22) e.folderVolume += Math.round(bump * 0.65);
+  if (Math.random() < 0.25) e.locks += 1;
+  if (Math.random() < 0.15) e.upgradedApprovals += 1;
+  const lastSpark = e.sparkline[e.sparkline.length - 1] || 30;
+  e.sparkline = [...e.sparkline.slice(1), Math.max(5, Math.round(lastSpark + (Math.random() - 0.38) * 14))];
+  if (Math.random() < 0.5) e.streak = (e.streak || 0) + 1; else e.streak = 0;
+  return bump;
+}
+
+/**
+ * Keeps a team's SVP-board totals equal to the live sum of its own
+ * directors (single source of truth for The Matchup vs. Director vs
+ * Director). If that team's figures were hand-edited via "Update
+ * Numbers", we leave the sync alone and tick the site independently
+ * instead — otherwise a manual override would get silently erased on
+ * the next 6-second tick.
+ */
+function syncSiteFromDirectors(team) {
+  const overrides = loadOverrides();
+  const isOverridden = !!(overrides && overrides[team]);
+  const site = team === "us" ? state.sites.us : state.sites.them;
+  if (isOverridden) {
+    if (Math.random() < 0.5) bumpEntity(site);
+    return;
+  }
+  Object.assign(site, sumDirectorMetrics(state.directors, team));
+}
+
+function simulateTick() {
+  if (Math.random() < 0.6) {
+    const usDirectors = state.directors.filter((d) => d.team === "us");
+    const d = usDirectors[Math.floor(Math.random() * usDirectors.length)];
+    const bump = bumpEntity(d);
+    pushActivity(`Team Barba application volume +${fmtUSDCompact(bump)} (${d.name}).`, "💰");
+  }
+  if (Math.random() < 0.45) {
+    const themDirectors = state.directors.filter((d) => d.team === "them");
+    const d = themDirectors[Math.floor(Math.random() * themDirectors.length)];
+    bumpEntity(d);
+  }
+  if (Math.random() < 0.7) {
+    const d = state.directors[Math.floor(Math.random() * state.directors.length)];
+    const bump = bumpEntity(d);
+    pushActivity(`${d.name} (${d.symbol}) posted +${fmtUSDCompact(bump)} in application volume.`, "📈");
+  }
+  // Directors are the source of truth — always resync both team totals
+  // from them so The Matchup and Director vs Director never drift apart.
+  syncSiteFromDirectors("us");
+  syncSiteFromDirectors("them");
+  state.meta.lastUpdated = new Date().toISOString();
+  renderLive();
+}
+
+// ---------------------------------------------------------------
+// Admin panel (edit SVP-level numbers) — fields built from metricDefs
+// ---------------------------------------------------------------
+function buildAdminFields() {
+  const grid = document.getElementById("adminFieldGrid");
+  const section = (label, prefix) => {
+    let html = `<div class="field-section-label">${label}</div>`;
+    state.metricDefs.forEach((m) => {
+      html += `<div class="field"><label>${m.label}</label><input id="f-${prefix}-${m.key}" type="number" /></div>`;
+    });
+    return html;
+  };
+  grid.innerHTML =
+    section("Team Barba", "us") +
+    section("Team Zoran", "them") +
+    `<div class="field-section-label">Shared goal</div>
+     <div class="field"><label>Monthly Application Volume goal ($)</label><input id="f-goal" type="number" /></div>`;
+}
+
+function openAdmin() {
+  const us = state.sites.us, them = state.sites.them;
+  state.metricDefs.forEach((m) => {
+    document.getElementById(`f-us-${m.key}`).value = us[m.key];
+    document.getElementById(`f-them-${m.key}`).value = them[m.key];
+  });
+  document.getElementById("f-goal").value = us.volumeGoal;
+  document.getElementById("adminOverlay").classList.add("open");
+}
+function closeAdmin() { document.getElementById("adminOverlay").classList.remove("open"); }
+
+function saveAdmin() {
+  const num = (id) => Number(document.getElementById(id).value) || 0;
+  const us = {}, them = {};
+  state.metricDefs.forEach((m) => { us[m.key] = num(`f-us-${m.key}`); them[m.key] = num(`f-them-${m.key}`); });
+  const goal = num("f-goal");
+  us.volumeGoal = goal; them.volumeGoal = goal;
+  saveOverrides({ us, them, goal });
+  const feed = state.activityFeed;
+  state = buildState();
+  state.activityFeed = feed;
+  renderAll();
+  closeAdmin();
+}
+function resetDemoData() {
+  clearOverrides();
+  state = buildState();
+  prevCells = {};
+  renderAll();
+  closeAdmin();
+}
+
+// ---------------------------------------------------------------
+// Boot
+// ---------------------------------------------------------------
+function renderAll() {
+  renderHero();
+  renderSVPTable();
+  renderTrendChart();
+  renderDvdTabs();
+  renderDvdPanel();
+  renderBadgeCatalog();
+  renderTickerTape();
+  renderTicker();
+  renderSyncPill();
+  document.getElementById("monthLabel").textContent = state.meta.monthLabel;
+}
+
+function init() {
+  initSound();
+  state = buildState();
+  buildAdminFields();
+  renderAll();
+
+  document.getElementById("soundToggle").addEventListener("click", toggleSound);
+  document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+  document.getElementById("closeAdminBtn").addEventListener("click", closeAdmin);
+  document.getElementById("saveAdminBtn").addEventListener("click", saveAdmin);
+  document.getElementById("resetAdminBtn").addEventListener("click", resetDemoData);
+  document.getElementById("adminOverlay").addEventListener("click", (e) => { if (e.target.id === "adminOverlay") closeAdmin(); });
+  document.getElementById("tabHistorical").addEventListener("click", () => setRangeTab("historical"));
+  document.getElementById("tabIntraday").addEventListener("click", () => setRangeTab("intraday"));
+  document.getElementById("tabMatchupHistorical").addEventListener("click", () => setMatchupRange("historical"));
+  document.getElementById("tabMatchupIntraday").addEventListener("click", () => setMatchupRange("intraday"));
+  document.getElementById("tabDvdHistorical").addEventListener("click", () => setDvdRange("historical"));
+  document.getElementById("tabDvdIntraday").addEventListener("click", () => setDvdRange("intraday"));
+  const searchInput = document.getElementById("directorSearch");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  searchInput.addEventListener("input", (e) => {
+    directorSearchTerm = e.target.value.trim();
+    clearBtn.style.display = directorSearchTerm ? "inline-flex" : "none";
+    renderDvdPanel();
+  });
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    directorSearchTerm = "";
+    clearBtn.style.display = "none";
+    renderDvdPanel();
+    searchInput.focus();
+  });
+
+  setInterval(simulateTick, 6000);
+  setInterval(renderTicker, 20000);
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+</body>
+</html>
